@@ -1,0 +1,109 @@
+/* ページ全体の基本設定と中央配置 */
+body {
+  margin: 0;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  transition: background-color 0.4s ease;
+}
+
+/* 作業モードの背景色*/
+body.work-mode {
+  background-color: #d95550;
+}
+
+/* 休憩モードの背景色 */
+body.break-mode {
+  background-color: #4c9195;
+}
+
+/* 中央の白いカード */
+.container {
+  background-color: #ffffff;
+  padding: 40px 50px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+}
+
+h1 {
+  font-size: 1.2rem;
+  color: #555;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+/* 「作業中/休憩中」のバッジ */
+.status-label {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.95rem;
+  margin: 0 0 10px 0;
+  color: #fff;
+  transition: background-color 0.4s ease;
+}
+
+body.work-mode .status-label {
+  background-color: #d95550;
+}
+
+body.break-mode .status-label {
+  background-color: #4c9195;
+}
+
+/* タイマーの大きな数字 */
+.timer-display {
+  font-size: 5rem;
+  font-weight: bold;
+  color: #333;
+  margin: 15px 0 30px 0;
+  /* カウントダウン中に数字の幅がガタつくのを防ぐ指定 */
+  font-variant-numeric: tabular-nums;
+}
+
+/* ボタンを横並びにする枠 */
+.controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* ボタン共通のスタイル */
+button {
+  padding: 12px 18px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.2s ease;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+/* 押した瞬間に少し沈む演出 */
+button:active {
+  transform: scale(0.96);
+}
+
+/* メインの「スタート」ボタンだけ目立たせる */
+#start-btn {
+  background-color: #333;
+  color: #fff;
+  flex: 1.2; /* 他のボタンより少し幅を広くする */
+}
+
+#reset-btn,
+#mode-btn {
+  background-color: #eee;
+  color: #333;
+  flex: 1;
+}
